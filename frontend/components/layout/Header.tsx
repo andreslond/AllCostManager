@@ -7,7 +7,7 @@ export function Header() {
   const { user, signOut } = useAuth()
 
   return (
-    <header className="bg-olive-leaf shadow-lg border-b border-olive-leaf/20">
+    <header className="bg-primary shadow-lg border-b border-accent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
@@ -23,7 +23,7 @@ export function Header() {
               onClick={signOut}
               variant="outline"
               size="sm"
-              className="border-cornsilk text-cornsilk hover:bg-cornsilk hover:text-olive-leaf"
+              className="border-cornsilk text-cornsilk bg-secondary hover:bg-cornsilk hover:text-olive-leaf"
             >
               Sign Out
             </Button>
