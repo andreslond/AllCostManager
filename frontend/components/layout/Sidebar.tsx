@@ -10,13 +10,13 @@ const navigation = [
   { name: 'Inputs', href: '/dashboard/inputs' },
 ]
 
-export function Sidebar() {
+export function Sidebar({ open = false }: { open?: boolean }) {
   const pathname = usePathname()
 
   return (
-    <div className="w-64 bg-white shadow-sm border-r">
+    <aside className={cn("fixed lg:static inset-y-0 left-0 z-50 w-64 bg-dark_teal-600 text-cornsilk p-4 transform transition-transform duration-300 ease-in-out shadow border-r border-olive-leaf/20 ", open ? 'translate-x-0' : '-translate-x-full lg:translate-x-0')}>
       <nav className="mt-8">
-        <div className="px-4 space-y-2">
+        <div className="space-y-2">
           {navigation.map((item) => (
             <Link
               key={item.name}
@@ -24,8 +24,8 @@ export function Sidebar() {
               className={cn(
                 'block px-4 py-2 text-sm font-medium rounded-md transition-colors',
                 pathname === item.href
-                  ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-700'
-                  : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
+                  ? 'bg-sunlit-clay text-black-forest border-r-2 border-sunlit-clay'
+                  : 'text-cornsilk hover:bg-sunlit-clay hover:text-black-forest'
               )}
             >
               {item.name}
@@ -33,6 +33,6 @@ export function Sidebar() {
           ))}
         </div>
       </nav>
-    </div>
+    </aside>
   )
 }

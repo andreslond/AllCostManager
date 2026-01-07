@@ -28,8 +28,9 @@ export default function RootLayout({
 
     <html lang="en">
 
-      <body className={inter.className}>{children}</body>
-
+      <body className="min-h-screen bg-background">        
+      {children}        
+      </body>
     </html>
 
   )
