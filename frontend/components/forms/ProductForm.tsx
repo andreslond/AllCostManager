@@ -30,7 +30,7 @@ export function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="name" className="block text-sm font-medium text-muted-foreground">
           Product Name
         </label>
         <Input
@@ -43,7 +43,7 @@ export function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
       </div>
 
       <div>
-        <label htmlFor="description" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="description" className="block text-sm font-medium text-muted-foreground">
           Description
         </label>
         <Input
@@ -55,10 +55,10 @@ export function ProductForm({ product, onSubmit, onCancel }: ProductFormProps) {
       </div>
 
       <div className="flex justify-end space-x-3">
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">
+        <Button type="submit" variant="primary">
           {product ? 'Update' : 'Create'} Product
         </Button>
       </div>

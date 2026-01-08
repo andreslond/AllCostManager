@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { ProductDashboard } from '@/components/dashboard/ProductDashboard'
 import { Product } from '@/types'
 
@@ -63,7 +63,7 @@ describe('ProductDashboard', () => {
 
   it('renders products after loading', async () => {
     render(<ProductDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => {
       expect(screen.getByText('Widget A')).toBeInTheDocument()
@@ -73,7 +73,7 @@ describe('ProductDashboard', () => {
 
   it('opens create form when Add Product is clicked', async () => {
     render(<ProductDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getByText('Add Product'))
 
@@ -85,7 +85,7 @@ describe('ProductDashboard', () => {
 
   it('opens edit form when Edit is clicked', async () => {
     render(<ProductDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getAllByText('Edit'))
 
@@ -100,7 +100,7 @@ describe('ProductDashboard', () => {
     const confirmSpy = jest.spyOn(window, 'confirm').mockImplementation(() => true)
 
     render(<ProductDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getAllByText('Delete'))
 
@@ -116,7 +116,7 @@ describe('ProductDashboard', () => {
     const confirmSpy = jest.spyOn(window, 'confirm').mockImplementation(() => false)
 
     render(<ProductDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getAllByText('Delete'))
 
@@ -130,7 +130,7 @@ describe('ProductDashboard', () => {
 
   it('submits form and adds new product', async () => {
     render(<ProductDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getByText('Add Product'))
 
@@ -143,7 +143,7 @@ describe('ProductDashboard', () => {
 
   it('renders CostChart', async () => {
     render(<ProductDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => {
       expect(screen.getByTestId('cost-chart')).toBeInTheDocument()

@@ -33,7 +33,7 @@ export function InputForm({ input, onSubmit, onCancel }: InputFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="name" className="block text-sm font-medium text-muted-foreground">
           Input Name
         </label>
         <Input
@@ -46,7 +46,7 @@ export function InputForm({ input, onSubmit, onCancel }: InputFormProps) {
       </div>
 
       <div>
-        <label htmlFor="unit" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="unit" className="block text-sm font-medium text-muted-foreground">
           Unit
         </label>
         <Select
@@ -66,7 +66,7 @@ export function InputForm({ input, onSubmit, onCancel }: InputFormProps) {
       </div>
 
       <div>
-        <label htmlFor="cost" className="block text-sm font-medium text-gray-700">
+        <label htmlFor="cost" className="block text-sm font-medium text-muted-foreground">
           Cost per Unit ($)
         </label>
         <Input
@@ -80,10 +80,10 @@ export function InputForm({ input, onSubmit, onCancel }: InputFormProps) {
       </div>
 
       <div className="flex justify-end space-x-3">
-        <Button type="button" variant="outline" onClick={onCancel}>
+        <Button type="button" variant="secondary" onClick={onCancel}>
           Cancel
         </Button>
-        <Button type="submit">
+        <Button type="submit" variant="primary">
           {input ? 'Update' : 'Create'} Input
         </Button>
       </div>

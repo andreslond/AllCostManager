@@ -63,20 +63,20 @@ export function ProductDashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[200px] bg-radial-earth rounded-lg">
-        <div className="text-black-forest text-lg font-medium">Loading products...</div>
+      <div className="flex items-center justify-center min-h-[200px] bg-muted rounded-lg">
+        <div className="text-foreground text-lg font-medium">Loading products...</div>
       </div>
     )
   }
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
-      <div className="bg-cornsilk p-6 rounded-lg shadow-lg border border-olive-leaf/20">
+    <div className="flex flex-col space-y-6 p-4 md:p-6">
+      <div className="bg-card text-card-foreground border border-border rounded-xl p-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-          <h2 className="text-2xl font-bold text-black-forest">Products</h2>
+          <h2 className="text-2xl font-bold text-foreground">Products</h2>
           <Button
             onClick={handleCreate}
-            className="bg-olive-leaf hover:bg-olive-leaf/80 text-cornsilk px-4 py-2 rounded-md transition-colors"
+            variant="primary"
             aria-label="Add new product"
           >
             Add Product
@@ -86,26 +86,25 @@ export function ProductDashboard() {
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-olive-leaf/10">
-                <TableHead className="text-black-forest font-semibold">Name</TableHead>
-                <TableHead className="text-black-forest font-semibold">Description</TableHead>
-                <TableHead className="text-black-forest font-semibold">Created</TableHead>
-                <TableHead className="text-black-forest font-semibold">Actions</TableHead>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Description</TableHead>
+                <TableHead>Created</TableHead>
+                <TableHead>Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {products.map((product) => (
-                <TableRow key={product.id} className="hover:bg-sunlit-clay/20 transition-colors">
-                  <TableCell className="font-medium text-black-forest">{product.name}</TableCell>
-                  <TableCell className="text-black-forest/80">{product.description}</TableCell>
-                  <TableCell className="text-black-forest/80">{new Date(product.createdAt).toLocaleDateString()}</TableCell>
+                <TableRow key={product.id}>
+                  <TableCell className="font-medium">{product.name}</TableCell>
+                  <TableCell>{product.description}</TableCell>
+                  <TableCell>{new Date(product.createdAt).toLocaleDateString()}</TableCell>
                   <TableCell>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <Button
-                        variant="outline"
+                        variant="ghost"
                         size="sm"
                         onClick={() => handleEdit(product)}
-                        className="border-olive-leaf text-olive-leaf hover:bg-olive-leaf hover:text-cornsilk"
                         aria-label={`Edit ${product.name}`}
                       >
                         Edit
@@ -114,7 +113,6 @@ export function ProductDashboard() {
                         variant="destructive"
                         size="sm"
                         onClick={() => handleDelete(product.id)}
-                        className="bg-copperwood hover:bg-copperwood/80 text-cornsilk"
                         aria-label={`Delete ${product.name}`}
                       >
                         Delete
@@ -128,7 +126,7 @@ export function ProductDashboard() {
         </div>
       </div>
 
-      <div className="bg-cornsilk p-6 rounded-lg shadow-lg border border-olive-leaf/20">
+      <div className="bg-card text-card-foreground border border-border rounded-xl p-6">
         <CostChart
           data={chartData}
           type="line"

@@ -63,7 +63,7 @@ export function VersionSelector() {
         />
       </div>
 
-      <Button variant="outline" size="sm">
+      <Button variant="secondary" size="sm">
         Apply Filter
       </Button>
     </div>

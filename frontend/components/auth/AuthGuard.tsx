@@ -20,14 +20,14 @@ export function AuthGuard({ children }: AuthGuardProps) {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-screen bg-radial-earth">
+      <div className="flex items-center justify-center min-h-screen bg-muted">
         <div className="text-center">
           <div
             data-testid="loading-spinner"
-            className="animate-spin rounded-full h-32 w-32 border-b-4 border-black-forest mx-auto mb-4"
+            className="animate-spin rounded-full h-32 w-32 border-b-4 border-foreground mx-auto mb-4"
             aria-label="Loading"
           ></div>
-          <p className="text-black-forest text-lg font-medium">Loading...</p>
+          <p className="text-foreground text-lg font-medium">Loading...</p>
         </div>
       </div>
     )

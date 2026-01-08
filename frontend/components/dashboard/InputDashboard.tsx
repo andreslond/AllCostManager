@@ -63,20 +63,20 @@ export function InputDashboard() {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center min-h-[200px] bg-radial-earth rounded-lg">
-        <div className="text-black-forest text-lg font-medium">Loading inputs...</div>
+      <div className="flex items-center justify-center min-h-[200px] bg-muted rounded-lg">
+        <div className="text-foreground text-lg font-medium">Loading inputs...</div>
       </div>
     )
   }
 
   return (
-    <div className="space-y-6 p-4 md:p-6">
-      <div className="bg-cornsilk p-6 rounded-lg shadow-lg border border-olive-leaf/20">
+    <div className="flex flex-col space-y-6 p-4 md:p-6">
+      <div className="bg-card text-card-foreground border border-border rounded-xl p-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
-          <h2 className="text-2xl font-bold text-black-forest">Inputs</h2>
+          <h2 className="text-2xl font-bold text-foreground">Inputs</h2>
           <Button
             onClick={handleCreate}
-            className="bg-olive-leaf hover:bg-olive-leaf/80 text-cornsilk px-4 py-2 rounded-md transition-colors"
+            variant="primary"
             aria-label="Add new input"
           >
             Add Input
@@ -86,26 +86,25 @@ export function InputDashboard() {
         <div className="overflow-x-auto">
           <Table>
             <TableHeader>
-              <TableRow className="bg-olive-leaf/10">
-                <TableHead className="text-black-forest font-semibold">Name</TableHead>
-                <TableHead className="text-black-forest font-semibold">Unit</TableHead>
-                <TableHead className="text-black-forest font-semibold">Cost</TableHead>
-                <TableHead className="text-black-forest font-semibold">Actions</TableHead>
+              <TableRow>
+                <TableHead>Name</TableHead>
+                <TableHead>Unit</TableHead>
+                <TableHead>Cost</TableHead>
+                <TableHead>Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {inputs.map((input) => (
-                <TableRow key={input.id} className="hover:bg-sunlit-clay/20 transition-colors">
-                  <TableCell className="font-medium text-black-forest">{input.name}</TableCell>
-                  <TableCell className="text-black-forest/80">{input.unit}</TableCell>
-                  <TableCell className="text-black-forest/80">${input.cost.toFixed(2)}</TableCell>
+                <TableRow key={input.id}>
+                  <TableCell className="font-medium">{input.name}</TableCell>
+                  <TableCell>{input.unit}</TableCell>
+                  <TableCell>${input.cost.toFixed(2)}</TableCell>
                   <TableCell>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <Button
-                        variant="outline"
+                        variant="ghost"
                         size="sm"
                         onClick={() => handleEdit(input)}
-                        className="border-olive-leaf text-olive-leaf hover:bg-olive-leaf hover:text-cornsilk"
                         aria-label={`Edit ${input.name}`}
                       >
                         Edit
@@ -114,7 +113,6 @@ export function InputDashboard() {
                         variant="destructive"
                         size="sm"
                         onClick={() => handleDelete(input.id)}
-                        className="bg-copperwood hover:bg-copperwood/80 text-cornsilk"
                         aria-label={`Delete ${input.name}`}
                       >
                         Delete
@@ -128,7 +126,7 @@ export function InputDashboard() {
         </div>
       </div>
 
-      <div className="bg-cornsilk p-6 rounded-lg shadow-lg border border-olive-leaf/20">
+      <div className="bg-card text-card-foreground border border-border rounded-xl p-6">
         <CostChart
           data={chartData}
           type="pie"

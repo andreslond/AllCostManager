@@ -13,8 +13,8 @@ const COLORS = ['#0088FE', '#00C49F', '#FFBB28', '#FF8042', '#8884D8']
 export function CostChart({ data, type, title }: CostChartProps) {
   if (type === 'line') {
     return (
-      <div className="bg-white p-6 rounded-lg shadow">
-        <h3 className="text-lg font-medium text-gray-900 mb-4">{title}</h3>
+      <div className="bg-card text-card-foreground border border-border rounded-xl p-6">
+        <h3 className="text-lg font-medium text-foreground mb-4">{title}</h3>
         <ResponsiveContainer width="100%" height={300}>
           <LineChart data={data}>
             <CartesianGrid strokeDasharray="3 3" />
@@ -29,8 +29,8 @@ export function CostChart({ data, type, title }: CostChartProps) {
   }
 
   return (
-    <div className="bg-cornsilk p-6 rounded-lg shadow border border-olive-leaf/20">
-      <h3 className="text-lg font-medium text-black-forest mb-4">{title}</h3>
+    <div className="bg-card text-card-foreground border border-border rounded-xl p-6">
+      <h3 className="text-lg font-medium text-foreground mb-4">{title}</h3>
       <ResponsiveContainer width="100%" height={300}>
         <PieChart>
           <Pie

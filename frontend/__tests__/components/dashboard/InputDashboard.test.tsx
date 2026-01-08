@@ -1,4 +1,4 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { InputDashboard } from '@/components/dashboard/InputDashboard'
 import { Input } from '@/types'
 
@@ -63,7 +63,7 @@ describe('InputDashboard', () => {
 
   it('renders inputs after loading', async () => {
     render(<InputDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => {
       expect(screen.getByText('Steel')).toBeInTheDocument()
@@ -74,7 +74,7 @@ describe('InputDashboard', () => {
 
   it('opens create form when Add Input is clicked', async () => {
     render(<InputDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getByText('Add Input'))
 
@@ -86,7 +86,7 @@ describe('InputDashboard', () => {
 
   it('opens edit form when Edit is clicked', async () => {
     render(<InputDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getAllByText('Edit')[0])
 
@@ -100,7 +100,7 @@ describe('InputDashboard', () => {
     const confirmSpy = jest.spyOn(window, 'confirm').mockImplementation(() => true)
 
     render(<InputDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getAllByText('Delete'))
 
@@ -114,7 +114,7 @@ describe('InputDashboard', () => {
 
   it('submits form and adds new input', async () => {
     render(<InputDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => screen.getByText('Add Input'))
 
@@ -127,7 +127,7 @@ describe('InputDashboard', () => {
 
   it('renders CostChart', async () => {
     render(<InputDashboard />)
-    jest.advanceTimersByTime(1000)
+    act(() => { jest.advanceTimersByTime(1000); })
 
     await waitFor(() => {
       expect(screen.getByTestId('cost-chart')).toBeInTheDocument()

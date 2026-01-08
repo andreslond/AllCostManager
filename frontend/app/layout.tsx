@@ -26,10 +26,10 @@ export default function RootLayout({
 
   return (
 
-    <html lang="en">
+    <html lang="en" className="h-full">
 
-      <body className="min-h-screen bg-background">        
-      {children}        
+      <body className="h-screen bg-background text-foreground">
+      {children}
       </body>
     </html>
 
