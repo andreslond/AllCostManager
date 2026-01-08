@@ -1,0 +1,857 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-01-08T17:48:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2023.5.0",
+  "resources": [
+    {
+      "_id": "wrk_allcostmanager",
+      "_type": "workspace",
+      "name": "AllCostManager API",
+      "description": "Dynamic Costing System API Collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:3001/api",
+        "auth_token": ""
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "name": "Authentication",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_auth_login",
+      "_type": "request",
+      "name": "Login",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/login",
+      "parentId": "fld_auth",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"password123\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_auth_register",
+      "_type": "request",
+      "name": "Register",
+      "method": "POST",
+      "url": "{{ base_url }}/auth/register",
+      "parentId": "fld_auth",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"password123\",\n  \"role\": \"editor\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "fld_units",
+      "_type": "request_group",
+      "name": "Units",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_units_get_all",
+      "_type": "request",
+      "name": "Get All Units",
+      "method": "GET",
+      "url": "{{ base_url }}/units",
+      "parentId": "fld_units",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_units_get_by_id",
+      "_type": "request",
+      "name": "Get Unit by ID",
+      "method": "GET",
+      "url": "{{ base_url }}/units/:id",
+      "parentId": "fld_units",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_units_create",
+      "_type": "request",
+      "name": "Create Unit",
+      "method": "POST",
+      "url": "{{ base_url }}/units",
+      "parentId": "fld_units",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Kilogram\",\n  \"symbol\": \"kg\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_units_update",
+      "_type": "request",
+      "name": "Update Unit",
+      "method": "PUT",
+      "url": "{{ base_url }}/units/:id",
+      "parentId": "fld_units",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Kilogram\",\n  \"symbol\": \"kg\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_units_delete",
+      "_type": "request",
+      "name": "Delete Unit",
+      "method": "DELETE",
+      "url": "{{ base_url }}/units/:id",
+      "parentId": "fld_units",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "fld_inputs",
+      "_type": "request_group",
+      "name": "Inputs",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_inputs_get_all",
+      "_type": "request",
+      "name": "Get All Inputs",
+      "method": "GET",
+      "url": "{{ base_url }}/inputs?page=1&limit=10",
+      "parentId": "fld_inputs",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_inputs_get_by_id",
+      "_type": "request",
+      "name": "Get Input by ID",
+      "method": "GET",
+      "url": "{{ base_url }}/inputs/:id",
+      "parentId": "fld_inputs",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_inputs_create",
+      "_type": "request",
+      "name": "Create Input",
+      "method": "POST",
+      "url": "{{ base_url }}/inputs",
+      "parentId": "fld_inputs",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"normalized_name\": \"Steel\",\n  \"unit_id\": \"uuid-of-kilogram-unit\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_inputs_update",
+      "_type": "request",
+      "name": "Update Input",
+      "method": "PUT",
+      "url": "{{ base_url }}/inputs/:id",
+      "parentId": "fld_inputs",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"normalized_name\": \"Steel\",\n  \"unit_id\": \"uuid-of-kilogram-unit\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_inputs_delete",
+      "_type": "request",
+      "name": "Delete Input",
+      "method": "DELETE",
+      "url": "{{ base_url }}/inputs/:id",
+      "parentId": "fld_inputs",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "fld_input_cost_versions",
+      "_type": "request_group",
+      "name": "Input Cost Versions",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_icv_get_all",
+      "_type": "request",
+      "name": "Get All Input Cost Versions",
+      "method": "GET",
+      "url": "{{ base_url }}/input-cost-versions?input_id=uuid-here",
+      "parentId": "fld_input_cost_versions",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_icv_get_history",
+      "_type": "request",
+      "name": "Get Cost History",
+      "method": "GET",
+      "url": "{{ base_url }}/input-cost-versions/history/:input_id",
+      "parentId": "fld_input_cost_versions",
+      "parameters": [
+        {
+          "name": "input_id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_icv_create",
+      "_type": "request",
+      "name": "Create Cost Version",
+      "method": "POST",
+      "url": "{{ base_url }}/input-cost-versions",
+      "parentId": "fld_input_cost_versions",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"input_id\": \"uuid-here\",\n  \"quantity_purchased\": 100.5,\n  \"total_purchase_price\": 250.00,\n  \"start_date\": \"2026-01-08\",\n  \"source\": \"Supplier A\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_icv_update",
+      "_type": "request",
+      "name": "Update Cost Version",
+      "method": "PUT",
+      "url": "{{ base_url }}/input-cost-versions/:id",
+      "parentId": "fld_input_cost_versions",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"quantity_purchased\": 120.0,\n  \"total_purchase_price\": 300.00,\n  \"source\": \"Updated Supplier\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_icv_delete",
+      "_type": "request",
+      "name": "Delete Cost Version",
+      "method": "DELETE",
+      "url": "{{ base_url }}/input-cost-versions/:id",
+      "parentId": "fld_input_cost_versions",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "fld_products",
+      "_type": "request_group",
+      "name": "Products",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_products_get_all",
+      "_type": "request",
+      "name": "Get All Products",
+      "method": "GET",
+      "url": "{{ base_url }}/products",
+      "parentId": "fld_products",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_products_get_by_id",
+      "_type": "request",
+      "name": "Get Product by ID",
+      "method": "GET",
+      "url": "{{ base_url }}/products/:id",
+      "parentId": "fld_products",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_products_create",
+      "_type": "request",
+      "name": "Create Product",
+      "method": "POST",
+      "url": "{{ base_url }}/products",
+      "parentId": "fld_products",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Widget A\",\n  \"category\": \"Electronics\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_products_update",
+      "_type": "request",
+      "name": "Update Product",
+      "method": "PUT",
+      "url": "{{ base_url }}/products/:id",
+      "parentId": "fld_products",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"name\": \"Widget A Updated\",\n  \"category\": \"Electronics\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_products_delete",
+      "_type": "request",
+      "name": "Delete Product",
+      "method": "DELETE",
+      "url": "{{ base_url }}/products/:id",
+      "parentId": "fld_products",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "fld_recipe_versions",
+      "_type": "request_group",
+      "name": "Recipe Versions",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_rv_get_all",
+      "_type": "request",
+      "name": "Get All Recipe Versions",
+      "method": "GET",
+      "url": "{{ base_url }}/recipe-versions?product_id=uuid-here",
+      "parentId": "fld_recipe_versions",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_rv_get_by_id",
+      "_type": "request",
+      "name": "Get Recipe Version by ID",
+      "method": "GET",
+      "url": "{{ base_url }}/recipe-versions/:id",
+      "parentId": "fld_recipe_versions",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_rv_create",
+      "_type": "request",
+      "name": "Create Recipe Version",
+      "method": "POST",
+      "url": "{{ base_url }}/recipe-versions",
+      "parentId": "fld_recipe_versions",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"product_id\": \"uuid-here\",\n  \"cost_version\": \"2601\",\n  \"sale_price\": 150.00\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_rv_copy",
+      "_type": "request",
+      "name": "Copy Recipe Version",
+      "method": "POST",
+      "url": "{{ base_url }}/recipe-versions/:id/copy",
+      "parentId": "fld_recipe_versions",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cost_version\": \"2601\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_rv_update",
+      "_type": "request",
+      "name": "Update Recipe Version",
+      "method": "PUT",
+      "url": "{{ base_url }}/recipe-versions/:id",
+      "parentId": "fld_recipe_versions",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"sale_price\": 160.00\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_rv_delete",
+      "_type": "request",
+      "name": "Delete Recipe Version",
+      "method": "DELETE",
+      "url": "{{ base_url }}/recipe-versions/:id",
+      "parentId": "fld_recipe_versions",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "fld_recipe_lines",
+      "_type": "request_group",
+      "name": "Recipe Lines",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_rl_get_all",
+      "_type": "request",
+      "name": "Get All Recipe Lines",
+      "method": "GET",
+      "url": "{{ base_url }}/recipe-lines?recipe_version_id=uuid-here",
+      "parentId": "fld_recipe_lines",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_rl_create",
+      "_type": "request",
+      "name": "Create Recipe Line",
+      "method": "POST",
+      "url": "{{ base_url }}/recipe-lines",
+      "parentId": "fld_recipe_lines",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"recipe_version_id\": \"uuid-here\",\n  \"input_id\": \"uuid-here\",\n  \"quantity\": 10.5\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_rl_update",
+      "_type": "request",
+      "name": "Update Recipe Line",
+      "method": "PUT",
+      "url": "{{ base_url }}/recipe-lines/:id",
+      "parentId": "fld_recipe_lines",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"quantity\": 12.0\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_rl_delete",
+      "_type": "request",
+      "name": "Delete Recipe Line",
+      "method": "DELETE",
+      "url": "{{ base_url }}/recipe-lines/:id",
+      "parentId": "fld_recipe_lines",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "fld_input_mappings",
+      "_type": "request_group",
+      "name": "Input Mappings",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_im_get_all",
+      "_type": "request",
+      "name": "Get All Input Mappings",
+      "method": "GET",
+      "url": "{{ base_url }}/input-mappings?status=pending",
+      "parentId": "fld_input_mappings",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_im_create",
+      "_type": "request",
+      "name": "Create Input Mapping",
+      "method": "POST",
+      "url": "{{ base_url }}/input-mappings",
+      "parentId": "fld_input_mappings",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"external_source_name\": \"Steel_001\",\n  \"sheets_source_name\": \"Steel\",\n  \"input_id\": \"uuid-here\",\n  \"status\": \"pending\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_im_update",
+      "_type": "request",
+      "name": "Update Input Mapping",
+      "method": "PUT",
+      "url": "{{ base_url }}/input-mappings/:id",
+      "parentId": "fld_input_mappings",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"status\": \"validated\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        },
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_im_delete",
+      "_type": "request",
+      "name": "Delete Input Mapping",
+      "method": "DELETE",
+      "url": "{{ base_url }}/input-mappings/:id",
+      "parentId": "fld_input_mappings",
+      "parameters": [
+        {
+          "name": "id",
+          "value": "uuid-here"
+        }
+      ],
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "fld_dashboard",
+      "_type": "request_group",
+      "name": "Dashboard",
+      "parentId": "wrk_allcostmanager"
+    },
+    {
+      "_id": "req_dash_products",
+      "_type": "request",
+      "name": "Get Dashboard Products",
+      "method": "GET",
+      "url": "{{ base_url }}/dashboard/products?product_id=uuid-here&start_date=2026-01-01",
+      "parentId": "fld_dashboard",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_dash_historical",
+      "_type": "request",
+      "name": "Get Historical Comparison",
+      "method": "GET",
+      "url": "{{ base_url }}/dashboard/historical?product_id=uuid-here&start_date=2026-01-01",
+      "parentId": "fld_dashboard",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ auth_token }}"
+        }
+      ]
+    }
+  ]
+}
