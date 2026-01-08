@@ -4,6 +4,13 @@ export interface User {
   role?: string
 }
 
+export interface Unit {
+  id: string
+  name: string
+  symbol: string
+  createdAt: string
+}
+
 export interface Product {
   id: string
   name: string
@@ -14,9 +21,23 @@ export interface Product {
 
 export interface Input {
   id: string
-  name: string
-  unit: string
-  cost: number
+  normalized_name: string
+  unit_id: string
+  unit_name: string
+  unit_symbol: string
+  createdAt: string
+  updatedAt: string
+}
+
+export interface InputCostVersion {
+  id: string
+  input_id: string
+  version: string
+  quantity_purchased: number
+  total_purchase_price: number
+  unit_cost: number
+  start_date: string
+  source?: string
   createdAt: string
   updatedAt: string
 }

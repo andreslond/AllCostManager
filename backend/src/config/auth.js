@@ -1,13 +1,13 @@
 const { createClient } = require('@supabase/supabase-js');
 
 const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseAnonKey = process.env.SUPABASE_ANON_KEY;
+const supabaseSecretKey = process.env.SUPABASE_SECRET_KEY;
 
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('SUPABASE_URL and SUPABASE_ANON_KEY must be set in environment variables');
+if (!supabaseUrl || !supabaseSecretKey) {
+  throw new Error('SUPABASE_URL and SUPABASE_SECRET_KEY must be set in environment variables');
 }
 
-const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+const supabase = createClient(supabaseUrl, supabaseSecretKey, {
   auth: {
     autoRefreshToken: false,
     persistSession: false
@@ -16,7 +16,7 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 
 const verifySupabaseToken = async (token) => {
   const { data, error } = await supabase.auth.getUser(token);
-  if (error) {
+  if (error || !data?.user) {
     throw new Error('Invalid token');
   }
   return data.user;

@@ -14,25 +14,27 @@ export function InputDashboard() {
   const [showForm, setShowForm] = useState(false)
   const [editingInput, setEditingInput] = useState<Input | null>(null)
 
-  // Mock data - in real app, fetch from API
-  const mockInputs: Input[] = [
-    { id: '1', name: 'Steel', unit: 'kg', cost: 2.5, createdAt: '2024-01-01', updatedAt: '2024-01-01' },
-    { id: '2', name: 'Plastic', unit: 'kg', cost: 1.8, createdAt: '2024-01-01', updatedAt: '2024-01-01' },
-    { id: '3', name: 'Labor', unit: 'hour', cost: 25.0, createdAt: '2024-01-01', updatedAt: '2024-01-01' },
-  ]
+  const fetchInputs = async () => {
+    try {
+      const response = await fetch('/api/inputs')
+      if (response.ok) {
+        const data = await response.json()
+        setInputs(data)
+      }
+    } catch (error) {
+      console.error('Error fetching inputs:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
-  const chartData = [
-    { name: 'Steel', value: 40 },
-    { name: 'Plastic', value: 30 },
-    { name: 'Labor', value: 30 },
-  ]
+  const chartData = inputs.map(input => ({
+    name: input.normalized_name,
+    value: 1 // Placeholder, could be based on usage
+  }))
 
   useEffect(() => {
-    // Simulate API call
-    setTimeout(() => {
-      setInputs(mockInputs)
-      setLoading(false)
-    }, 1000)
+    fetchInputs()
   }, [])
 
   const handleCreate = () => {
@@ -47,18 +49,37 @@ export function InputDashboard() {
 
   const handleDelete = async (id: string) => {
     if (confirm('Are you sure you want to delete this input?')) {
-      // In real app, call API
-      setInputs(inputs.filter(i => i.id !== id))
+      try {
+        const response = await fetch(`/api/inputs/${id}`, { method: 'DELETE' })
+        if (response.ok) {
+          await fetchInputs()
+        }
+      } catch (error) {
+        console.error('Error deleting input:', error)
+      }
     }
   }
 
-  const handleFormSubmit = (input: Input) => {
-    if (editingInput) {
-      setInputs(inputs.map(i => i.id === input.id ? input : i))
-    } else {
-      setInputs([...inputs, { ...input, id: Date.now().toString() }])
+  const handleFormSubmit = async (input: Input) => {
+    try {
+      const method = editingInput ? 'PUT' : 'POST'
+      const url = editingInput ? `/api/inputs/${input.id}` : '/api/inputs'
+      const body = {
+        normalized_name: input.normalized_name,
+        unit_id: input.unit_id
+      }
+      const response = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      })
+      if (response.ok) {
+        await fetchInputs()
+        setShowForm(false)
+      }
+    } catch (error) {
+      console.error('Error saving input:', error)
     }
-    setShowForm(false)
   }
 
   if (loading) {
@@ -89,23 +110,21 @@ export function InputDashboard() {
               <TableRow>
                 <TableHead>Name</TableHead>
                 <TableHead>Unit</TableHead>
-                <TableHead>Cost</TableHead>
                 <TableHead>Actions</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {inputs.map((input) => (
                 <TableRow key={input.id}>
-                  <TableCell className="font-medium">{input.name}</TableCell>
-                  <TableCell>{input.unit}</TableCell>
-                  <TableCell>${input.cost.toFixed(2)}</TableCell>
+                  <TableCell className="font-medium">{input.normalized_name}</TableCell>
+                  <TableCell>{input.unit_symbol}</TableCell>
                   <TableCell>
                     <div className="flex flex-col sm:flex-row gap-2">
                       <Button
                         variant="ghost"
                         size="sm"
                         onClick={() => handleEdit(input)}
-                        aria-label={`Edit ${input.name}`}
+                        aria-label={`Edit ${input.normalized_name}`}
                       >
                         Edit
                       </Button>
@@ -113,7 +132,7 @@ export function InputDashboard() {
                         variant="destructive"
                         size="sm"
                         onClick={() => handleDelete(input.id)}
-                        aria-label={`Delete ${input.name}`}
+                        aria-label={`Delete ${input.normalized_name}`}
                       >
                         Delete
                       </Button>

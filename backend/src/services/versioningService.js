@@ -1,6 +1,14 @@
 const pool = require('../config/database');
 
 class VersioningService {
+  static generateInputCostVersion() {
+    // Format: YYMM (e.g., 2501)
+    const now = new Date();
+    const year = String(now.getFullYear()).slice(-2);
+    const month = String(now.getMonth() + 1).padStart(2, '0');
+    return `${year}${month}`;
+  }
+
   static async generateRecipeVersion(productId) {
     const result = await pool.query(
       'SELECT version FROM ar_costing.recipe_versions WHERE product_id = $1 ORDER BY version DESC LIMIT 1',
@@ -15,7 +23,7 @@ class VersioningService {
     return `${parts[0]}.${parts[1]}.${newIter}`;
   }
 
-  static async createRecipeVersion(productId, costVersion, salePrice) {
+  static async createRecipeVersion(productId, costVersion, salePrice, sourceVersionId = null) {
     const newVersion = await this.generateRecipeVersion(productId);
     // Start transaction
     const client = await pool.connect();
@@ -27,23 +35,23 @@ class VersioningService {
         [productId, newVersion, salePrice]
       );
       const recipeVersionId = recipeResult.rows[0].id;
-      // Clone lines from latest recipe
-      const latestRecipe = await client.query(
+      // Clone lines from source recipe (latest or specified)
+      const sourceId = sourceVersionId || (await client.query(
         'SELECT id FROM ar_costing.recipe_versions WHERE product_id = $1 ORDER BY created_at DESC LIMIT 1',
         [productId]
-      );
-      if (latestRecipe.rows.length > 0) {
-        const latestId = latestRecipe.rows[0].id;
+      )).rows[0]?.id;
+      if (sourceId) {
         const lines = await client.query(
           'SELECT input_id, quantity FROM ar_costing.recipe_lines WHERE recipe_version_id = $1',
-          [latestId]
+          [sourceId]
         );
         for (const line of lines.rows) {
-          // Get cost for the specified version
-          const costResult = await client.query(
-            'SELECT unit_cost FROM ar_costing.input_cost_versions WHERE input_id = $1 AND version = $2 ORDER BY created_at DESC LIMIT 1',
-            [line.input_id, costVersion]
-          );
+          // Get cost for the specified version or latest
+          const costQuery = costVersion ?
+            'SELECT unit_cost FROM ar_costing.input_cost_versions WHERE input_id = $1 AND version = $2 ORDER BY created_at DESC LIMIT 1' :
+            'SELECT unit_cost FROM ar_costing.input_cost_versions WHERE input_id = $1 ORDER BY created_at DESC LIMIT 1';
+          const costParams = costVersion ? [line.input_id, costVersion] : [line.input_id];
+          const costResult = await client.query(costQuery, costParams);
           const unitCost = costResult.rows.length > 0 ? costResult.rows[0].unit_cost : 0;
           await client.query(
             'INSERT INTO ar_costing.recipe_lines (recipe_version_id, input_id, quantity, unit_cost_snapshot) VALUES ($1, $2, $3, $4)',

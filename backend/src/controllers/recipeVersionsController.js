@@ -31,16 +31,18 @@ const getById = async (req, res) => {
       return res.status(404).json({ error: 'Recipe version not found' });
     }
     const recipe = rows[0];
-    // Calculate totals
-    const lines = recipe.lines || [];
-    const totalCost = lines.reduce((sum, line) => sum + parseFloat(line.line_total_cost || 0), 0);
-    const margin = parseFloat(recipe.sale_price) - totalCost;
-    const costPercentage = totalCost > 0 ? (totalCost / parseFloat(recipe.sale_price)) * 100 : 0;
+    // Use generated columns
+    const marginPercentage = parseFloat(recipe.margin_percentage || 0);
+    const warnings = [];
+    if (marginPercentage < 75) {
+      warnings.push('Margin below 75% target');
+    }
+    if (marginPercentage < 60) {
+      warnings.push('Margin critically low (<60%)');
+    }
     res.json({
       ...recipe,
-      total_cost: totalCost,
-      margin,
-      cost_percentage: costPercentage
+      warnings
     });
   } catch (error) {
     console.error('Error fetching recipe version:', error);
@@ -61,12 +63,24 @@ const create = async (req, res) => {
     }
     const { product_id, cost_version, sale_price } = value;
     const recipeVersionId = await VersioningService.createRecipeVersion(product_id, cost_version, sale_price);
-    // Return the created recipe
+    // Return the created recipe with warnings
     const response = await pool.query(
-      'SELECT * FROM ar_costing.recipe_versions WHERE id = $1',
+      'SELECT rv.*, json_agg(json_build_object(\'input_id\', rl.input_id, \'quantity\', rl.quantity, \'unit_cost_snapshot\', rl.unit_cost_snapshot, \'line_total_cost\', rl.line_total_cost)) as lines FROM ar_costing.recipe_versions rv LEFT JOIN ar_costing.recipe_lines rl ON rv.id = rl.recipe_version_id WHERE rv.id = $1 GROUP BY rv.id',
       [recipeVersionId]
     );
-    res.status(201).json(response.rows[0]);
+    const recipe = response.rows[0];
+    const marginPercentage = parseFloat(recipe.margin_percentage || 0);
+    const warnings = [];
+    if (marginPercentage < 75) {
+      warnings.push('Margin below 75% target');
+    }
+    if (marginPercentage < 60) {
+      warnings.push('Margin critically low (<60%)');
+    }
+    res.status(201).json({
+      ...recipe,
+      warnings
+    });
   } catch (error) {
     console.error('Error creating recipe version:', error);
     res.status(500).json({ error: 'Failed to create recipe version' });
@@ -85,16 +99,45 @@ const update = async (req, res) => {
     }
     const { sale_price } = value;
     const { rows } = await pool.query(
-      'UPDATE ar_costing.recipe_versions SET sale_price = $1 WHERE id = $2 RETURNING *',
+      'UPDATE ar_costing.recipe_versions SET sale_price = $1, updated_at = NOW() WHERE id = $2 RETURNING *',
       [sale_price, id]
     );
     if (rows.length === 0) {
       return res.status(404).json({ error: 'Recipe version not found' });
     }
-    res.json(rows[0]);
+    // Check margin
+    const marginPercentage = parseFloat(rows[0].margin_percentage || 0);
+    const warnings = [];
+    if (marginPercentage < 75) {
+      warnings.push('Margin below 75% target');
+    }
+    if (marginPercentage < 60) {
+      warnings.push('Margin critically low (<60%)');
+    }
+    res.json({
+      ...rows[0],
+      warnings
+    });
   } catch (error) {
     console.error('Error updating recipe version:', error);
     res.status(500).json({ error: 'Failed to update recipe version' });
+  }
+};
+
+const copyVersion = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { cost_version } = req.body; // Optional, to specify input cost versions
+    const original = await pool.query('SELECT * FROM ar_costing.recipe_versions WHERE id = $1', [id]);
+    if (original.rows.length === 0) {
+      return res.status(404).json({ error: 'Recipe version not found' });
+    }
+    const newVersionId = await VersioningService.createRecipeVersion(original.rows[0].product_id, cost_version || null, original.rows[0].sale_price, id);
+    const response = await pool.query('SELECT * FROM ar_costing.recipe_versions WHERE id = $1', [newVersionId]);
+    res.status(201).json(response.rows[0]);
+  } catch (error) {
+    console.error('Error copying recipe version:', error);
+    res.status(500).json({ error: 'Failed to copy recipe version' });
   }
 };
 
@@ -116,6 +159,7 @@ module.exports = {
   getAll,
   getById,
   create,
+  copyVersion,
   update,
   delete: deleteVersion
 };

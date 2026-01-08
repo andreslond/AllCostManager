@@ -1,10 +1,10 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Button } from '@/components/ui/Button'
 import { Input } from '@/components/ui/Input'
 import { Select } from '@/components/ui/Select'
-import { Input as InputType } from '@/types'
+import { Input as InputType, Unit } from '@/types'
 
 interface InputFormProps {
   input?: InputType | null
@@ -13,70 +13,75 @@ interface InputFormProps {
 }
 
 export function InputForm({ input, onSubmit, onCancel }: InputFormProps) {
-  const [name, setName] = useState(input?.name || '')
-  const [unit, setUnit] = useState(input?.unit || '')
-  const [cost, setCost] = useState(input?.cost?.toString() || '')
+  const [normalized_name, setNormalizedName] = useState(input?.normalized_name || '')
+  const [unit_id, setUnitId] = useState(input?.unit_id || '')
+  const [units, setUnits] = useState<Unit[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    // Fetch units
+    fetch('/api/units')
+      .then(res => res.json())
+      .then(data => {
+        setUnits(data)
+        setLoading(false)
+      })
+      .catch(error => {
+        console.error('Error fetching units:', error)
+        setLoading(false)
+      })
+  }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const inputData: InputType = {
       id: input?.id || '',
-      name,
-      unit,
-      cost: parseFloat(cost),
+      normalized_name,
+      unit_id,
+      unit_name: units.find(u => u.id === unit_id)?.name || '',
+      unit_symbol: units.find(u => u.id === unit_id)?.symbol || '',
       createdAt: input?.createdAt || new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     }
     onSubmit(inputData)
   }
 
+  if (loading) {
+    return <div>Loading units...</div>
+  }
+
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <div>
-        <label htmlFor="name" className="block text-sm font-medium text-muted-foreground">
+        <label htmlFor="normalized_name" className="block text-sm font-medium text-muted-foreground">
           Input Name
         </label>
         <Input
-          id="name"
+          id="normalized_name"
           type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
+          value={normalized_name}
+          onChange={(e) => setNormalizedName(e.target.value)}
           required
         />
       </div>
 
       <div>
-        <label htmlFor="unit" className="block text-sm font-medium text-muted-foreground">
+        <label htmlFor="unit_id" className="block text-sm font-medium text-muted-foreground">
           Unit
         </label>
         <Select
-          id="unit"
-          value={unit}
-          onChange={(e) => setUnit(e.target.value)}
+          id="unit_id"
+          value={unit_id}
+          onChange={(e) => setUnitId(e.target.value)}
           required
         >
           <option value="">Select Unit</option>
-          <option value="kg">Kilogram (kg)</option>
-          <option value="lb">Pound (lb)</option>
-          <option value="liter">Liter</option>
-          <option value="gallon">Gallon</option>
-          <option value="hour">Hour</option>
-          <option value="piece">Piece</option>
+          {units.map((unit) => (
+            <option key={unit.id} value={unit.id}>
+              {unit.name} ({unit.symbol})
+            </option>
+          ))}
         </Select>
-      </div>
-
-      <div>
-        <label htmlFor="cost" className="block text-sm font-medium text-muted-foreground">
-          Cost per Unit ($)
-        </label>
-        <Input
-          id="cost"
-          type="number"
-          step="0.01"
-          value={cost}
-          onChange={(e) => setCost(e.target.value)}
-          required
-        />
       </div>
 
       <div className="flex justify-end space-x-3">

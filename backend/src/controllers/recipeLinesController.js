@@ -68,13 +68,22 @@ const update = async (req, res) => {
     }
     const { quantity } = value;
     const { rows } = await pool.query(
-      'UPDATE ar_costing.recipe_lines SET quantity = $1 WHERE id = $2 RETURNING *',
+      'UPDATE ar_costing.recipe_lines SET quantity = $1 WHERE id = $2 RETURNING recipe_version_id',
       [quantity, id]
     );
     if (rows.length === 0) {
       return res.status(404).json({ error: 'Recipe line not found' });
     }
-    res.json(rows[0]);
+    // Get impact
+    const impact = await pool.query(
+      'SELECT p.name as product_name, rv.version as recipe_version FROM ar_costing.recipe_versions rv JOIN ar_costing.products p ON rv.product_id = p.id WHERE rv.id = $1',
+      [rows[0].recipe_version_id]
+    );
+    const result = await pool.query('SELECT * FROM ar_costing.recipe_lines WHERE id = $1', [id]);
+    res.json({
+      ...result.rows[0],
+      impact_warning: impact.rows.length > 0 ? `This change affects ${impact.rows[0].product_name} v${impact.rows[0].recipe_version}` : null
+    });
   } catch (error) {
     console.error('Error updating recipe line:', error);
     res.status(500).json({ error: 'Failed to update recipe line' });

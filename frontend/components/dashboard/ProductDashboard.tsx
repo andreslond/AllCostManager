@@ -28,12 +28,22 @@ export function ProductDashboard() {
   ]
 
   useEffect(() => {
-    // Simulate API call
-    setTimeout(() => {
-      setProducts(mockProducts)
-      setLoading(false)
-    }, 1000)
+    fetchProducts()
   }, [])
+
+  const fetchProducts = async () => {
+    try {
+      const response = await fetch('/api/products')
+      if (response.ok) {
+        const data = await response.json()
+        setProducts(data)
+      }
+    } catch (error) {
+      console.error('Error fetching products:', error)
+    } finally {
+      setLoading(false)
+    }
+  }
 
   const handleCreate = () => {
     setEditingProduct(null)
@@ -47,18 +57,34 @@ export function ProductDashboard() {
 
   const handleDelete = async (id: string) => {
     if (confirm('Are you sure you want to delete this product?')) {
-      // In real app, call API
-      setProducts(products.filter(p => p.id !== id))
+      try {
+        const response = await fetch(`/api/products/${id}`, { method: 'DELETE' })
+        if (response.ok) {
+          await fetchProducts()
+        }
+      } catch (error) {
+        console.error('Error deleting product:', error)
+      }
     }
   }
 
-  const handleFormSubmit = (product: Product) => {
-    if (editingProduct) {
-      setProducts(products.map(p => p.id === product.id ? product : p))
-    } else {
-      setProducts([...products, { ...product, id: Date.now().toString() }])
+  const handleFormSubmit = async (product: Product) => {
+    try {
+      const method = editingProduct ? 'PUT' : 'POST'
+      const url = editingProduct ? `/api/products/${product.id}` : '/api/products'
+      const body = { name: product.name, category: product.description }
+      const response = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      })
+      if (response.ok) {
+        await fetchProducts()
+        setShowForm(false)
+      }
+    } catch (error) {
+      console.error('Error saving product:', error)
     }
-    setShowForm(false)
   }
 
   if (loading) {

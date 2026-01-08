@@ -1,6 +1,5 @@
 const express = require('express');
-const bcrypt = require('bcryptjs');
-const { generateToken } = require('../config/auth');
+const { supabase } = require('../config/auth');
 const router = express.Router();
 
 // Simple hardcoded user for demo
@@ -13,13 +12,26 @@ const users = [
 ];
 
 router.post('/login', async (req, res) => {
-  const { username, password } = req.body;
-  const user = users.find(u => u.username === username);
-  if (!user || !(await bcrypt.compare(password, user.password))) {
-    return res.status(401).json({ error: 'Invalid credentials' });
+  const { email, password } = req.body;
+
+  if (!email || !password) {
+    return res.status(400).json({ error: 'Email and password required' });
   }
-  const token = generateToken({ id: user.id, username: user.username });
-  res.json({ token });
+
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    return res.status(401).json({ error: error.message });
+  }
+
+  res.json({
+    access_token: data.session.access_token,
+    refresh_token: data.session.refresh_token,
+    user: data.user
+  });
 });
 
 module.exports = router;

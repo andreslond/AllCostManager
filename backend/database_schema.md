@@ -21,24 +21,35 @@ CREATE SCHEMA ar_costing;
 -- Enable UUID extension
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
+-- UNITS table: Master list of units of measure
+CREATE TABLE ar_costing.units (
+    id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+    name VARCHAR(100) NOT NULL UNIQUE,
+    symbol VARCHAR(20) NOT NULL UNIQUE,
+    created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+);
+
 -- INPUT table: Core input definitions with normalized names
 CREATE TABLE ar_costing.inputs (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     normalized_name VARCHAR(255) NOT NULL UNIQUE,
-    unit VARCHAR(50) NOT NULL,
+    unit_id UUID NOT NULL REFERENCES ar_costing.units(id) ON DELETE RESTRICT,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
 );
 
--- INPUT_COST_VERSION table: Versioned costs for each input
+-- INPUT_COST_VERSION table: Versioned costs for each input (per purchase)
 CREATE TABLE ar_costing.input_cost_versions (
     id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
     input_id UUID NOT NULL REFERENCES ar_costing.inputs(id) ON DELETE CASCADE,
-    version VARCHAR(7) NOT NULL, -- Format: YYYY.MM
-    unit_cost DECIMAL(10,4) NOT NULL CHECK (unit_cost >= 0),
+    version VARCHAR(4) NOT NULL, -- Format: YYMM (e.g., 2501)
+    quantity_purchased DECIMAL(10,4) NOT NULL CHECK (quantity_purchased > 0),
+    total_purchase_price DECIMAL(10,4) NOT NULL CHECK (total_purchase_price >= 0),
+    unit_cost DECIMAL(10,4) GENERATED ALWAYS AS (total_purchase_price / quantity_purchased) STORED,
     start_date DATE NOT NULL,
     source VARCHAR(255),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     UNIQUE(input_id, version) -- Ensure one version per input per period
 );
 
@@ -57,7 +68,16 @@ CREATE TABLE ar_costing.recipe_versions (
     product_id UUID NOT NULL REFERENCES ar_costing.products(id) ON DELETE CASCADE,
     version VARCHAR(10) NOT NULL, -- Format: YYYY.MM.ITER (e.g., 2025.01.001)
     sale_price DECIMAL(10,4) NOT NULL CHECK (sale_price >= 0),
+    total_cost DECIMAL(10,4) GENERATED ALWAYS AS (
+        COALESCE((SELECT SUM(line_total_cost) FROM ar_costing.recipe_lines WHERE recipe_version_id = id), 0)
+    ) STORED,
+    margin_percentage DECIMAL(5,2) GENERATED ALWAYS AS (
+        CASE WHEN sale_price > 0 THEN
+            ((sale_price - COALESCE((SELECT SUM(line_total_cost) FROM ar_costing.recipe_lines WHERE recipe_version_id = id), 0)) / sale_price) * 100
+        ELSE 0 END
+    ) STORED,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     UNIQUE(product_id, version) -- Ensure one version per product per iteration
 );
 
@@ -86,6 +106,8 @@ CREATE TABLE ar_costing.input_mappings (
 );
 
 -- Indexes for performance
+CREATE INDEX idx_units_name ON ar_costing.units(name);
+CREATE INDEX idx_units_symbol ON ar_costing.units(symbol);
 CREATE INDEX idx_input_cost_versions_input_id ON ar_costing.input_cost_versions(input_id);
 CREATE INDEX idx_input_cost_versions_version ON ar_costing.input_cost_versions(version);
 CREATE INDEX idx_recipe_versions_product_id ON ar_costing.recipe_versions(product_id);
