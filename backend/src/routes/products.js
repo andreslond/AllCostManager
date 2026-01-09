@@ -1,9 +1,9 @@
 const express = require('express');
-const { authenticate } = require('../middleware/auth');
+const { requireAuth } = require('../middleware/auth');
 const router = express.Router();
 const productsController = require('../controllers/productsController');
 
-router.use(authenticate);
+router.use(requireAuth);
 
 router.get('/', productsController.getAll);
 router.get('/:id', productsController.getById);

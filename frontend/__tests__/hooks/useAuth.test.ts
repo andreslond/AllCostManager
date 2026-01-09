@@ -13,7 +13,7 @@ jest.mock('@/lib/supabase', () => ({
   })
 }))
 
-import { createClient } from '@/lib/supabase'
+import { createClient } from '@/lib/supabase/client'
 
 const mockSupabase = createClient()
 

@@ -1,9 +1,9 @@
 const express = require('express');
-const { authenticate } = require('../middleware/auth');
+const { requireAuth } = require('../middleware/auth');
 const router = express.Router();
 const inputCostVersionsController = require('../controllers/inputCostVersionsController');
 
-router.use(authenticate);
+router.use(requireAuth);
 
 router.get('/', inputCostVersionsController.getAll);
 router.get('/history/:input_id', inputCostVersionsController.getHistory);

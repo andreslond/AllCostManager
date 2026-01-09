@@ -1,5 +1,5 @@
 const express = require('express');
-const { supabase } = require('../config/auth');
+const { supabaseAdmin: supabase } = require('../config/auth');
 const router = express.Router();
 
 // Simple hardcoded user for demo

@@ -1,13 +1,17 @@
-const { verifySupabaseToken } = require('../config/auth');
+const { supabaseAdmin } = require('../config/auth');
 
-const authenticate = async (req, res, next) => {
+const requireAuth = async (req, res, next) => {
   const token = req.header('Authorization')?.replace('Bearer ', '');
   if (!token) {
     return res.status(401).json({ error: 'Access denied. No token provided.' });
   }
   try {
-    const user = await verifySupabaseToken(token);
-    req.user = user;
+    const { data, error } = await supabaseAdmin.auth.getUser(token);
+    if (error || !data?.user) {
+      throw new Error('Invalid token');
+    }
+    req.user = data.user;
+    req.supabaseToken = token;
     next();
   } catch (error) {
     console.error('Auth error:', error.message);
@@ -29,6 +33,6 @@ const authorize = (...roles) => {
 };
 
 module.exports = {
-  authenticate,
+  requireAuth,
   authorize
 };

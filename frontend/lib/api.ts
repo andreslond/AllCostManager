@@ -1,4 +1,5 @@
 import { isMockMode, mockProducts, mockInputs } from './mockData'
+import { createClient } from './supabase/client'
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3001'
 
@@ -13,6 +14,34 @@ export async function apiRequest(endpoint: string, options: RequestInit = {}) {
     ...options,
     headers: {
       'Content-Type': 'application/json',
+      ...options.headers,
+    },
+  }
+
+  const response = await fetch(url, config)
+
+  if (!response.ok) {
+    throw new Error(`API request failed: ${response.statusText}`)
+  }
+
+  return response.json()
+}
+
+export async function authenticatedApiRequest(endpoint: string, options: RequestInit = {}) {
+  const supabase = createClient()
+  const { data: { session } } = await supabase.auth.getSession()
+
+  if (!session) {
+    throw new Error('No active session')
+  }
+
+  const token = session.access_token
+  const url = `${API_BASE_URL}${endpoint}`
+  const config: RequestInit = {
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${token}`,
       ...options.headers,
     },
   }

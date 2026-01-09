@@ -1,5 +1,6 @@
 const pool = require('../config/database');
 const Logger = require('../utils/logger');
+const { createUserSupabaseClient } = require('../config/auth');
 
 const getProducts = async (req, res) => {
   try {
@@ -127,7 +128,40 @@ const getHistoricalComparison = async (req, res) => {
   }
 };
 
+const getUserProducts = async (req, res) => {
+  try {
+    const supabase = createUserSupabaseClient(req.supabaseToken);
+
+    const { data, error } = await supabase
+      .from('ar_costing.products')
+      .select('*');
+
+    if (error) {
+      Logger.error('DashboardController.getUserProducts: Error fetching user products', {
+        userId: req.user?.id,
+        error: error.message
+      });
+      return res.status(500).json({ error: error.message });
+    }
+
+    Logger.info('DashboardController.getUserProducts: User products retrieved', {
+      userId: req.user?.id,
+      resultCount: data.length
+    });
+
+    res.json(data);
+  } catch (error) {
+    Logger.error('DashboardController.getUserProducts: Unexpected error', {
+      userId: req.user?.id,
+      error: error.message,
+      stack: error.stack
+    });
+    res.status(500).json({ error: 'Failed to fetch user products' });
+  }
+};
+
 module.exports = {
   getProducts,
-  getHistoricalComparison
+  getHistoricalComparison,
+  getUserProducts
 };

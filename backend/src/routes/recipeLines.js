@@ -1,9 +1,9 @@
 const express = require('express');
-const { authenticate } = require('../middleware/auth');
+const { requireAuth } = require('../middleware/auth');
 const router = express.Router();
 const recipeLinesController = require('../controllers/recipeLinesController');
 
-router.use(authenticate);
+router.use(requireAuth);
 
 router.get('/', recipeLinesController.getAll);
 router.post('/', recipeLinesController.create);
