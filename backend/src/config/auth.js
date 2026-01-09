@@ -1,41 +1,17 @@
-const { createClient } = require('@supabase/supabase-js');
+const { createRemoteJWKSet, jwtVerify } = require("jose");
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const serviceRoleKey = process.env.SERVICE_ROLE_KEY;
-const anonKey = process.env.SUPABASE_ANON_KEY;
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const ISSUER = `${SUPABASE_URL}/auth/v1`;
+const JWKS_URL = new URL(`${SUPABASE_URL}/auth/v1/.well-known/jwks.json`);
 
-if (!supabaseUrl || !serviceRoleKey || !anonKey) {
-  throw new Error('SUPABASE_URL, SERVICE_ROLE_KEY, and SUPABASE_ANON_KEY must be set in environment variables');
+const JWKS = createRemoteJWKSet(JWKS_URL);
+
+async function verifyJWT(token) {
+  const { payload } = await jwtVerify(token, JWKS, {
+    issuer: ISSUER,
+  });
+
+  return payload;
 }
 
-const supabaseAdmin = createClient(supabaseUrl, serviceRoleKey, {
-  auth: {
-    autoRefreshToken: false,
-    persistSession: false
-  }
-});
-
-const verifySupabaseToken = async (token) => {
-  const { data, error } = await supabaseAdmin.auth.getUser(token);
-  if (error || !data?.user) {
-    throw new Error('Invalid token');
-  }
-  return data.user;
-};
-
-const createUserSupabaseClient = (token) => {
-  const supabase = createClient(supabaseUrl, anonKey, {
-    auth: {
-      autoRefreshToken: false,
-      persistSession: false
-    }
-  });
-  supabase.auth.setSession({ access_token: token, refresh_token: null });
-  return supabase;
-};
-
-module.exports = {
-  supabaseAdmin,
-  verifySupabaseToken,
-  createUserSupabaseClient
-};
+module.exports = { verifyJWT };

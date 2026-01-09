@@ -1,9 +1,6 @@
 const express = require('express');
-const { requireAuth } = require('../middleware/auth');
 const router = express.Router();
 const recipeVersionsController = require('../controllers/recipeVersionsController');
-
-router.use(requireAuth);
 
 router.get('/', recipeVersionsController.getAll);
 router.get('/:id', recipeVersionsController.getById);

@@ -21,15 +21,7 @@ const limiter = rateLimit({
 app.use(limiter);
 
 // Routes
-app.use('/api/auth', require('./routes/auth'));
-app.use('/api/units', require('./routes/units'));
-app.use('/api/inputs', require('./routes/inputs'));
-app.use('/api/products', require('./routes/products'));
-app.use('/api/input-cost-versions', require('./routes/inputCostVersions'));
-app.use('/api/recipe-versions', require('./routes/recipeVersions'));
-app.use('/api/recipe-lines', require('./routes/recipeLines'));
-app.use('/api/input-mappings', require('./routes/inputMappings'));
-app.use('/api/dashboard', require('./routes/dashboard'));
+app.use('/api', require('./routes/index'));
 
 // Health check
 app.get('/health', (req, res) => {

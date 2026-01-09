@@ -1,24 +1,28 @@
-const { supabaseAdmin } = require('../config/auth');
+const { verifyJWT } = require("../config/auth");
 
-const requireAuth = async (req, res, next) => {
-  const token = req.header('Authorization')?.replace('Bearer ', '');
-  if (!token) {
-    return res.status(401).json({ error: 'Access denied. No token provided.' });
-  }
+async function requireAuth(req, res, next) {
   try {
-    const { data, error } = await supabaseAdmin.auth.getUser(token);
-    if (error || !data?.user) {
-      throw new Error('Invalid token');
-    }
-    req.user = data.user;
-    req.supabaseToken = token;
-    next();
-  } catch (error) {
-    console.error('Auth error:', error.message);
-    res.status(401).json({ error: 'Invalid token.' });
-  }
-};
+    const authHeader = req.headers.authorization;
 
-module.exports = {
-  requireAuth
-};
+    if (!authHeader?.startsWith("Bearer ")) {
+      return res.status(401).json({ error: "Missing Authorization header" });
+    }
+
+    const token = authHeader.split(" ")[1];
+
+    const payload = await verifyJWT(token);
+
+    req.user = {
+      id: payload.sub,
+      email: payload.email,
+      role: payload.role,
+      claims: payload,
+    };
+
+    next();
+  } catch (err) {
+    return res.status(401).json({ error: "Invalid or expired token" });
+  }
+}
+
+module.exports = { requireAuth };

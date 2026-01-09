@@ -1,9 +1,6 @@
 const express = require('express');
-const { requireAuth } = require('../middleware/auth');
 const router = express.Router();
 const inputMappingsController = require('../controllers/inputMappingsController');
-
-router.use(requireAuth);
 
 router.get('/', inputMappingsController.getAll);
 router.post('/', inputMappingsController.create);
