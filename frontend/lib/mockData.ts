@@ -27,7 +27,7 @@ export const mockProducts: Product[] = [
 export const mockInputs: Input[] = [
   {
     id: '1',
-    name: 'Flour',
+    normalized_name: 'Flour',
     unit: 'kg',
     cost: 2.50,
     createdAt: '2024-01-01T00:00:00Z',
@@ -35,7 +35,7 @@ export const mockInputs: Input[] = [
   },
   {
     id: '2',
-    name: 'Sugar',
+    normalized_name: 'Sugar',
     unit: 'kg',
     cost: 1.80,
     createdAt: '2024-01-01T00:00:00Z',
@@ -43,7 +43,7 @@ export const mockInputs: Input[] = [
   },
   {
     id: '3',
-    name: 'Butter',
+    normalized_name: 'Butter',
     unit: 'kg',
     cost: 8.00,
     createdAt: '2024-01-01T00:00:00Z',
@@ -51,7 +51,7 @@ export const mockInputs: Input[] = [
   },
   {
     id: '4',
-    name: 'Chocolate Chips',
+    normalized_name: 'Chocolate Chips',
     unit: 'kg',
     cost: 12.00,
     createdAt: '2024-01-01T00:00:00Z',
@@ -59,7 +59,7 @@ export const mockInputs: Input[] = [
   },
   {
     id: '5',
-    name: 'Blueberries',
+    normalized_name: 'Blueberries',
     unit: 'kg',
     cost: 6.50,
     createdAt: '2024-01-02T00:00:00Z',
@@ -69,6 +69,6 @@ export const mockInputs: Input[] = [
 
 export function isMockMode(): boolean {
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  const supabaseAnonKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
   return !supabaseUrl || !supabaseAnonKey || supabaseUrl === 'your_supabase_url' || supabaseAnonKey === 'your_supabase_anon_key'
 }

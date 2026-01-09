@@ -25,5 +25,5 @@ jest.mock('@supabase/supabase-js', () => ({
 
 // Set environment variables for testing to enable real API calls
 process.env.NEXT_PUBLIC_SUPABASE_URL = 'test-supabase-url'
-process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = 'test-supabase-anon-key'
+process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY = 'test-supabase-anon-key'
 process.env.NEXT_PUBLIC_API_URL = 'http://localhost:3001'
