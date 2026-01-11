@@ -68,14 +68,8 @@ CREATE TABLE ar_costing.recipe_versions (
     product_id UUID NOT NULL REFERENCES ar_costing.products(id) ON DELETE CASCADE,
     version VARCHAR(10) NOT NULL, -- Format: YYYY.MM.ITER (e.g., 2025.01.001)
     sale_price DECIMAL(10,4) NOT NULL CHECK (sale_price >= 0),
-    total_cost DECIMAL(10,4) GENERATED ALWAYS AS (
-        COALESCE((SELECT SUM(line_total_cost) FROM ar_costing.recipe_lines WHERE recipe_version_id = id), 0)
-    ) STORED,
-    margin_percentage DECIMAL(5,2) GENERATED ALWAYS AS (
-        CASE WHEN sale_price > 0 THEN
-            ((sale_price - COALESCE((SELECT SUM(line_total_cost) FROM ar_costing.recipe_lines WHERE recipe_version_id = id), 0)) / sale_price) * 100
-        ELSE 0 END
-    ) STORED,
+    total_cost DECIMAL(10,4) NULL,
+    margin_percentage DECIMAL(5,2) NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     UNIQUE(product_id, version) -- Ensure one version per product per iteration
@@ -88,7 +82,7 @@ CREATE TABLE ar_costing.recipe_lines (
     input_id UUID NOT NULL REFERENCES ar_costing.inputs(id) ON DELETE CASCADE,
     quantity DECIMAL(10,4) NOT NULL CHECK (quantity > 0),
     unit_cost_snapshot DECIMAL(10,4) NOT NULL CHECK (unit_cost_snapshot >= 0),
-    line_total_cost DECIMAL(10,4) GENERATED ALWAYS AS (quantity * unit_cost_snapshot) STORED,
+    line_total_cost DECIMAL(10,4) NULL,
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     UNIQUE(recipe_version_id, input_id) -- Prevent duplicate inputs in same recipe version
 );

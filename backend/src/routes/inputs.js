@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const inputsController = require('../controllers/inputsController');
+const inputsController = require('../controllers/inputs.controller');
 
 router.get('/', inputsController.getAll);
 router.get('/:id', inputsController.getById);

@@ -11,14 +11,14 @@ const router = express.Router();
 router.use(requireAuth);
 
 // Mount protected route modules
-router.use('/auth', require('./auth'));
-router.use('/units', require('./units'));
-router.use('/inputs', require('./inputs'));
-router.use('/products', require('./products'));
-router.use('/input-cost-versions', require('./inputCostVersions'));
-router.use('/recipe-versions', require('./recipeVersions'));
-router.use('/recipe-lines', require('./recipeLines'));
-router.use('/input-mappings', require('./inputMappings'));
-router.use('/dashboard', require('./dashboard'));
+router.use('/v1/auth', require('./auth'));
+router.use('/v1/units', require('./units'));
+router.use('/v1/inputs', require('./inputs'));
+router.use('/v1/products', require('./products'));
+router.use('/v1/input-cost-versions', require('./inputCostVersions'));
+router.use('/v1/recipe-versions', require('./recipeVersions'));
+router.use('/v1/recipe-lines', require('./recipeLines'));
+router.use('/v1/input-mappings', require('./inputMappings'));
+router.use('/v1/dashboard', require('./dashboard'));
 
 module.exports = router;

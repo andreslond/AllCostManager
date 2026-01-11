@@ -16,7 +16,7 @@ class Logger {
       message,
       ...meta
     };
-    return JSON.stringify(logEntry);
+    return `${logEntry.timestamp} [${logEntry.level}] ${logEntry.message} ${JSON.stringify(meta)}`;
   }
 
   static log(level, message, meta = {}) {
@@ -50,8 +50,8 @@ class Logger {
       method: req.method,
       path: req.originalUrl,
       userAgent: req.get('User-Agent'),
-      ip: req.ip,
-      userId: userId || (req.user ? req.user.id : null),
+      //ip: req.ip,
+      //userId: userId || (req.user ? req.user.id : null),
       params: req.params,
       query: req.query,
       body: req.method !== 'GET' ? this.sanitizeBody(req.body) : undefined,
@@ -68,8 +68,7 @@ class Logger {
       path: req.originalUrl,
       statusCode: res.statusCode,
       userId: req.user ? req.user.id : null,
-      responseSize: responseData ? JSON.stringify(responseData).length : 0,
-      error: error ? error.message : null
+      error: responseData.error ? responseData.error : null
     };
 
     const level = error ? 'error' : 'info';
