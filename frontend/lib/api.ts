@@ -130,22 +130,25 @@ async function mockApiRequest(endpoint: string, options: RequestInit = {}) {
 }
 
 export const api = {
+  dashboard: {
+    getProducts: () => authenticatedApiRequest('/dashboard/products'),
+  },
   products: {
-    getAll: () => apiRequest('/products'),
-    getById: (id: string) => apiRequest(`/products/${id}`),
-    create: (data: any) => apiRequest('/products', { method: 'POST', body: JSON.stringify(data) }),
-    update: (id: string, data: any) => apiRequest(`/products/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-    delete: (id: string) => apiRequest(`/products/${id}`, { method: 'DELETE' }),
+    getAll: () => authenticatedApiRequest('/products'),
+    getById: (id: string) => authenticatedApiRequest(`/products/${id}`),
+    create: (data: any) => authenticatedApiRequest('/products', { method: 'POST', body: JSON.stringify(data) }),
+    update: (id: string, data: any) => authenticatedApiRequest(`/products/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+    delete: (id: string) => authenticatedApiRequest(`/products/${id}`, { method: 'DELETE' }),
   },
   inputs: {
-    getAll: () => apiRequest('/inputs'),
-    getById: (id: string) => apiRequest(`/inputs/${id}`),
-    create: (data: any) => apiRequest('/inputs', { method: 'POST', body: JSON.stringify(data) }),
-    update: (id: string, data: any) => apiRequest(`/inputs/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
-    delete: (id: string) => apiRequest(`/inputs/${id}`, { method: 'DELETE' }),
+    getAll: () => authenticatedApiRequest('/inputs'),
+    getById: (id: string) => authenticatedApiRequest(`/inputs/${id}`),
+    create: (data: any) => authenticatedApiRequest('/inputs', { method: 'POST', body: JSON.stringify(data) }),
+    update: (id: string, data: any) => authenticatedApiRequest(`/inputs/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
+    delete: (id: string) => authenticatedApiRequest(`/inputs/${id}`, { method: 'DELETE' }),
   },
   versions: {
-    getAll: () => apiRequest('/versions'),
-    getById: (id: string) => apiRequest(`/versions/${id}`),
+    getAll: () => authenticatedApiRequest('/versions'),
+    getById: (id: string) => authenticatedApiRequest(`/versions/${id}`),
   },
 }

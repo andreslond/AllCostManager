@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/Table'
+import { api } from '@/lib/api'
 
 interface DashboardProduct {
   product_id: string
@@ -25,11 +26,8 @@ export function MainDashboard() {
 
   const fetchDashboardData = async () => {
     try {
-      const response = await fetch('/api/dashboard/products')
-      if (response.ok) {
-        const result = await response.json()
-        setData(result)
-      }
+      const result = await api.dashboard.getProducts()
+      setData(result)
     } catch (error) {
       console.error('Error fetching dashboard data:', error)
     } finally {
