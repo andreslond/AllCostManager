@@ -1,11 +1,3 @@
-const fs = require('fs');
-const path = require('path');
-
-// Create logs directory if it doesn't exist
-const logsDir = path.join(__dirname, '../../logs');
-if (!fs.existsSync(logsDir)) {
-  fs.mkdirSync(logsDir, { recursive: true });
-}
 
 class Logger {
   static formatMessage(level, message, meta = {}) {
@@ -21,12 +13,8 @@ class Logger {
 
   static log(level, message, meta = {}) {
     const formattedMessage = this.formatMessage(level, message, meta);
-    console.log(formattedMessage);
-
-    // Also write to file
-    const logFile = path.join(logsDir, `${new Date().toISOString().split('T')[0]}.log`);
-    fs.appendFileSync(logFile, formattedMessage + '\n');
-  }
+      console.log(formattedMessage);
+    }
 
   static info(message, meta = {}) {
     this.log('info', message, meta);
